@@ -7,6 +7,7 @@ import 'strings_auth_login.dart';
 import 'strings_auth_reset.dart';
 import 'strings_dashboard.dart';
 import 'strings_exchange.dart';
+import 'strings_help.dart';
 import 'strings_wallet.dart';
 
 /// Every key must exist in both maps with the same `{placeholders}`;
@@ -18,6 +19,7 @@ const englishStrings = <String, String>{
   ...enWallet,
   ...enExchange,
   ...enAdmin,
+  ...enHelp,
 };
 
 const somaliStrings = <String, String>{
@@ -27,6 +29,7 @@ const somaliStrings = <String, String>{
   ...soWallet,
   ...soExchange,
   ...soAdmin,
+  ...soHelp,
 };
 
 /// Looks up [key] and substitutes `{name}` placeholders from [args].

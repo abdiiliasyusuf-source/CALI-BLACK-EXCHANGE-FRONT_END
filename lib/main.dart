@@ -9,6 +9,7 @@ import 'screens/admin_rates_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/deposit_screen.dart';
 import 'screens/exchange_screen.dart';
+import 'screens/help_and_support_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/payment_methods_screen.dart';
 import 'screens/register_screen.dart';
@@ -135,6 +136,7 @@ class CaliWalletApp extends StatelessWidget {
         WithdrawalScreen.routeName: (_) => const WithdrawalScreen(),
         OneXBetWithdrawalScreen.routeName: (_) =>
             const OneXBetWithdrawalScreen(),
+        HelpAndSupportScreen.routeName: (_) => const HelpAndSupportScreen(),
       },
     );
   }

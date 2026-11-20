@@ -5,8 +5,10 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/wallet_state.dart';
+import '../services/in_app_review_service.dart';
 import '../widgets/language_toggle.dart';
 import 'exchange_screen.dart';
+import 'help_and_support_screen.dart';
 import 'login_screen.dart';
 import 'payment_methods_screen.dart';
 
@@ -49,6 +51,38 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         titleSpacing: 20,
         actions: [
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              if (value == 'help') {
+                Navigator.pushNamed(context, HelpAndSupportScreen.routeName);
+              } else if (value == 'rate') {
+                _showRateAppDialog(context);
+              }
+            },
+            itemBuilder: (BuildContext context) => [
+              PopupMenuItem<String>(
+                value: 'help',
+                child: Row(
+                  children: [
+                    const Icon(Icons.help_outline_rounded),
+                    const SizedBox(width: 12),
+                    Text(context.tr('help.settings_help')),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'rate',
+                child: Row(
+                  children: [
+                    const Icon(Icons.star_outline_rounded),
+                    const SizedBox(width: 12),
+                    Text(context.tr('help.rate_app')),
+                  ],
+                ),
+              ),
+            ],
+            icon: const Icon(Icons.more_vert_rounded),
+          ),
           IconButton(
             tooltip: context.tr('dashboard.logout'),
             icon: const Icon(Icons.logout_rounded),
@@ -218,6 +252,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  void _showRateAppDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text(context.tr('help.rate_app')),
+        content: Text(context.tr('help.rate_app_desc')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(context);
+              unawaited(InAppReviewService.requestReview());
+            },
+            child: const Text('Rate'),
+          ),
+        ],
       ),
     );
   }
