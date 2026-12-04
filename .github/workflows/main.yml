@@ -1,4 +1,4 @@
-name: Build Flutter Android APK
+name: Build Flutter Android App Bundle
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build APK
+    name: Build App Bundle
     runs-on: ubuntu-latest
 
     steps:
@@ -31,21 +31,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # Optional: If you use environment variables (like Supabase keys) stored in secrets
-      # - name: Create .env file
-      #   run: |
-      #     echo "SUPABASE_URL=${{ secrets.SUPABASE_URL }}" >> .env
-      #     echo "SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}" >> .env
+      - name: Build Release App Bundle
+        run: |
+          flutter build appbundle \
+            --dart-define=API_BASE_URL=https://cali-black-exchange-backend-1.onrender.com \
+            --release
 
-      - name: Build Debug APK
-        run: flutter build apk --debug
-
-      # If you want a release build instead, use:
-      # - name: Build Release APK
-      #   run: flutter build apk --release
-
-      - name: Upload APK Artifact
+      - name: Upload App Bundle Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
