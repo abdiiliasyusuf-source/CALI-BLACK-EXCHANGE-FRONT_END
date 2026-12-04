@@ -24,6 +24,21 @@ For a physical device, use the development machine's reachable LAN address.
 For production, set `API_BASE_URL` to the HTTPS backend origin. The API routes
 are mounted under `/api`; do not include `/api` in `API_BASE_URL`.
 
+## Build a release app bundle
+
+From this Flutter project directory:
+
+```bash
+flutter build appbundle --release \
+  --dart-define=API_BASE_URL=https://cali-black-exchange-backend-1.onrender.com
+```
+
+The bundle is written to `build/app/outputs/bundle/release/app-release.aab`.
+The GitHub Actions workflow requires the frontend repository's `API_BASE_URL`
+Actions secret to contain the production backend origin. It fails if the secret
+is missing; secrets are not available to pull requests from forks. Values passed
+via `--dart-define` are embedded in the app and must not be confidential.
+
 The backend must be configured with a `JWT_SECRET` of at least 32 bytes and a
 reachable PostgreSQL database. Apply `database/schema.sql` from the backend
 repository before starting the server. Use HTTPS in production.

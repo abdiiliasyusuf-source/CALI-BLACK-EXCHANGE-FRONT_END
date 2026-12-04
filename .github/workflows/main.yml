@@ -32,9 +32,15 @@ jobs:
         run: flutter pub get
 
       - name: Build Release App Bundle
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
         run: |
+          if [ -z "$API_BASE_URL" ]; then
+            echo "::error::The API_BASE_URL repository secret is required for release builds."
+            exit 1
+          fi
           flutter build appbundle \
-            --dart-define=API_BASE_URL=https://cali-black-exchange-backend-1.onrender.com \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
             --release
 
       - name: Upload App Bundle Artifact
