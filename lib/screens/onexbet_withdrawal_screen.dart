@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../l10n/app_strings.dart';
 import '../models/wallet_state.dart';
 import '../widgets/language_toggle.dart';
-import '../widgets/merchant_number_card.dart';
 
 class OneXBetWithdrawalScreen extends StatefulWidget {
   const OneXBetWithdrawalScreen({super.key});
@@ -23,7 +22,6 @@ class _OneXBetWithdrawalScreenState extends State<OneXBetWithdrawalScreen> {
   final _amountController = TextEditingController();
   final _phoneController = TextEditingController();
   final _codeController = TextEditingController();
-  String _fundingSource = 'zaad';
   bool _isSubmitting = false;
 
   @override
@@ -48,7 +46,6 @@ class _OneXBetWithdrawalScreenState extends State<OneXBetWithdrawalScreen> {
         playerId: _playerController.text,
         amount: double.parse(_amountController.text.trim()),
         destinationPhone: _phoneController.text,
-        fundingSource: _fundingSource,
         withdrawalCode: _codeController.text,
       );
       success = true;
@@ -182,27 +179,6 @@ class _OneXBetWithdrawalScreenState extends State<OneXBetWithdrawalScreen> {
                     ),
                     validator: _validateAmount,
                   ),
-                  const SizedBox(height: 18),
-                  DropdownButtonFormField<String>(
-                    initialValue: _fundingSource,
-                    decoration: InputDecoration(
-                      labelText: context.tr('wd1x.source_label'),
-                      prefixIcon: const Icon(Icons.account_balance_wallet),
-                    ),
-                    items: const [
-                      DropdownMenuItem(value: 'zaad', child: Text('ZAAD')),
-                      DropdownMenuItem(value: 'edahab', child: Text('eDahab')),
-                    ],
-                    onChanged: _isSubmitting
-                        ? null
-                        : (value) {
-                            if (value != null) {
-                              setState(() => _fundingSource = value);
-                            }
-                          },
-                  ),
-                  const SizedBox(height: 14),
-                  MerchantNumberCard(source: _fundingSource),
                   const SizedBox(height: 18),
                   TextFormField(
                     controller: _phoneController,

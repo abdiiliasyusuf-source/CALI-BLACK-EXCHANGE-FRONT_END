@@ -696,7 +696,6 @@ class WalletState extends ChangeNotifier {
     required String playerId,
     required double amount,
     required String destinationPhone,
-    required String fundingSource,
     required String withdrawalCode,
   }) async {
     const gateway = '1xBet';
@@ -715,13 +714,6 @@ class WalletState extends ChangeNotifier {
         'Enter an amount from \$1.00 to \$1,000,000.',
       );
     }
-    if (fundingSource != 'zaad' && fundingSource != 'edahab') {
-      throw ArgumentError.value(
-        fundingSource,
-        'fundingSource',
-        'Unsupported payout method.',
-      );
-    }
     final code = withdrawalCode.trim();
     if (!RegExp(r'^[A-Za-z0-9]{3,32}$').hasMatch(code)) {
       throw ArgumentError.value(
@@ -735,17 +727,15 @@ class WalletState extends ChangeNotifier {
       method: 'POST',
       path: '/withdrawal/1xbet',
       body: {
-        'player': normalizedPlayerId,
+        'playerId': normalizedPlayerId,
         'amount': amount,
         'destinationPhone': _normalizeSomalilandPhone(destinationPhone),
-        'fundingSource': fundingSource,
         'withdrawalCode': code,
       },
       successStatuses: const {201},
       fallbackMessage: '$gateway withdrawal submission failed.',
     );
 
-    _captureMerchantNumber(response.body, fundingSource);
     final transactionId = _parseTransactionId(
       response.body,
       'pending_withdrawal',
